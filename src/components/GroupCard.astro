@@ -42,7 +42,7 @@ const groupId = crypto.randomUUID().replace(/-/g, '');
     width: 100%;
     padding: 0.25rem 0;
     list-style: none;
-    background-color: #383838;
+    background-color: var(--group-surface);
     background-image: none;
     background-size: 400%;
     border-radius: 0.35rem;
@@ -95,16 +95,16 @@ const groupId = crypto.randomUUID().replace(/-/g, '');
     font-size: 1rem;
     padding: 0.8rem;
     border-radius: 0.25rem;
-    border: 1px solid #fff;
-    background-color: #222;
-    color: #fff;
+    border: 1px solid var(--text);
+    background-color: var(--surface);
+    color: var(--text);
     cursor: pointer;
   }
 
   .btn-open-all:hover,
   .btn-open-all:focus {
-    background-color: #fff;
-    color: #222;
+    background-color: var(--text);
+    color: var(--surface);
   }
 
   .open::before {

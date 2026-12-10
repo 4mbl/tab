@@ -102,8 +102,8 @@ const {} = Astro.props;
     max-width: 300px;
     padding: 1rem;
     border-radius: 10px;
-    color: #ddd;
-    background-color: #333;
+    color: var(--dialog-text);
+    background-color: var(--dialog-surface);
   }
 
   dialog[open]::backdrop {
@@ -116,28 +116,28 @@ const {} = Astro.props;
   }
 
   dialog[open] button {
-    background-color: #ddd;
-    color: #333;
+    background-color: var(--dialog-button);
+    color: var(--confirm-text);
     border: none;
     padding: 0.5rem 1rem;
     margin: 0.5rem;
     cursor: pointer;
-    box-shadow: 0 0 0 2px #333;
     border-radius: 4px;
     font-size: 1rem;
   }
 
   dialog[open] button:focus {
-    outline: none;
-    background-color: #aaa;
+    outline: 2px solid var(--dialog-text);
+    outline-offset: 2px;
+    background-color: var(--dialog-button-focus);
   }
 
   dialog[open] #confirm {
-    background-color: #87ceeb;
-    color: #333;
+    background-color: var(--confirm-surface);
+    color: var(--confirm-text);
   }
 
   dialog[open] #confirm:focus {
-    background-color: #4169e1;
+    background-color: var(--confirm-focus);
   }
 </style>
