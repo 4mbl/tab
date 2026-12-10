@@ -122,6 +122,7 @@ You can also use the query parameters to do the same. For example: [`https://tab
 
 ### Other Features
 
+* Adapts to device dark and light modes. Add `?theme=light` or `?theme=dark` to override.
 * The editor can be disabled with the `editor=false` query parameter.
 * Pressing <kbd>Ctrl</kbd> + <kbd>A</kbd> opens all links with a prompt for confirmation. This feature is shareable, meaning the prompt appears for all users accessing a URL that has the `auto=true` query parameter.
 
