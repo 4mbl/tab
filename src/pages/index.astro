@@ -7,6 +7,7 @@ import type { Group } from '../types/Group';
 import TextEditor from '../components/TextEditor.astro';
 import { getData } from '../scripts/getData';
 import AutoOpenDialog from '../components/AutoOpenDialog.astro';
+
 export const prerender = false;
 
 const DEFAULT_METADATA = {
@@ -37,7 +38,7 @@ const onlyGroups = data.filter((item): item is Group => item.type === 'group');
 
 const CHAR_CUTOFF = 10 as const;
 const truncate = (text: string) =>
-  text.length > CHAR_CUTOFF ? text.slice(0, CHAR_CUTOFF) + '…' : text;
+  text.length > CHAR_CUTOFF ? `${text.slice(0, CHAR_CUTOFF)}…` : text;
 
 const linksAndGroups = [
   ...onlyLinks,
