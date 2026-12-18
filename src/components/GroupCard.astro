@@ -2,10 +2,10 @@
 import type { Link } from '../types/Link';
 import LinkCard from './LinkCard.astro';
 
-export interface Props {
+export type Props = {
   title?: string;
   links: Link[];
-}
+};
 
 const { title, links } = Astro.props;
 ---
@@ -133,9 +133,14 @@ const { title, links } = Astro.props;
         const links = card.querySelectorAll('a');
         links.forEach((link) => {
           const url = link.getAttribute('href');
-          if (!url) return;
-          if (!firstUrl) firstUrl = url;
-          else window.open(url, '_blank');
+          if (!url) {
+            return;
+          }
+          if (!firstUrl) {
+            firstUrl = url;
+          } else {
+            window.open(url, '_blank');
+          }
         });
         window.open(firstUrl, '_self');
       });
