@@ -8,13 +8,15 @@
     "build": "astro build",
     "typecheck": "tsc --noEmit",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "lint": "lint -- src astro.config.mjs"
   },
   "dependencies": {
     "@astrojs/vercel": "12.0.1",
     "astro": "7.5.1"
   },
   "devDependencies": {
+    "@4mbl/lint": "1.0.0-beta.42",
     "typescript": "^7.1.2"
   },
   "devEngines": {

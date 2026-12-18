@@ -5,10 +5,11 @@ import defaultLinks from '../../public/default-links.json';
 
 type Item = Link | Group | Metadata;
 
-export async function getData(url: URL): Promise<Item[]> {
-  const searchParams = url.searchParams;
-  if (searchParams.has('links')) {
-    const input = searchParams.get('links')!.split(/[,;]/) || [];
+export async function getData(pageUrl: URL): Promise<Item[]> {
+  const { searchParams } = pageUrl;
+  const links = searchParams.get('links');
+  if (links !== null) {
+    const input = links.split(/[,;]/);
     const trimmedInput = input.map((url) => url.trim());
     const filteredUrls = trimmedInput.filter((url) => url.length > 0);
     const decodedUrls = filteredUrls.map((url) => decodeURIComponent(url));
@@ -27,7 +28,7 @@ export async function getData(url: URL): Promise<Item[]> {
       .map((url) => decodeURIComponent(url));
 
     const responses = await Promise.all(
-      urls.map((url) =>
+      urls.map(async (url) =>
         fetch(`https://${url}`, {
           method: 'GET',
           redirect: 'follow',
@@ -35,7 +36,7 @@ export async function getData(url: URL): Promise<Item[]> {
             'Cache-Control': 'no-cache',
             'Content-Type': 'application/json',
           },
-        }).then((response) => response.json()),
+        }).then(async (response) => response.json()),
       ),
     );
 
