@@ -13,6 +13,9 @@
     "@astrojs/vercel": "12.0.1",
     "astro": "7.5.1"
   },
+  "devDependencies": {
+    "typescript": "^7.1.2"
+  },
   "devEngines": {
     "runtime": {
       "name": "node",
