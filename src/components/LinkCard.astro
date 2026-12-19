@@ -1,16 +1,14 @@
 ---
-export interface Props {
+export type Props = {
   href: string;
   title?: string;
   body?: string;
   icon?: string;
-}
+};
 
 const { href, title, body, icon } = Astro.props;
 
-const removeProtocol = (url: string) => {
-  return url.replace(/(^\w+:|^)\/\//, '');
-};
+const removeProtocol = (url: string) => url.replace(/(?:^\w+:|^)\/\//, '');
 ---
 
 <div class="link-card">
