@@ -1,9 +1,3 @@
----
-export interface Props {}
-
-const {} = Astro.props;
----
-
 <textarea id="text" placeholder="Anything typed here gets saved locally..."
 ></textarea>
 
@@ -13,7 +7,7 @@ const {} = Astro.props;
   textarea.addEventListener('input', writeLocalStorage);
 
   function writeLocalStorage() {
-    if (typeof Storage) {
+    if (typeof Storage !== 'undefined') {
       localStorage.setItem(LOCAL_STORAGE_KEY, textarea.value);
     } else {
       textarea.innerText = 'LOCALSTORAGE NOT SUPPORTED';
@@ -21,9 +15,11 @@ const {} = Astro.props;
   }
 
   function readLocalStorage() {
-    if (typeof Storage) {
+    if (typeof Storage !== 'undefined') {
       const value = localStorage.getItem(LOCAL_STORAGE_KEY);
-      if (value) textarea.value = value;
+      if (value) {
+        textarea.value = value;
+      }
     } else {
       textarea.innerText = 'LOCALSTORAGE NOT SUPPORTED';
     }
