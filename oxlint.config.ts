@@ -1,23 +1,8 @@
-import { baseConfig, defineConfig } from '@4mbl/lint/base';
+import { astroConfig, defineConfig } from '@4mbl/lint/astro';
 
 export default defineConfig({
-  extends: [baseConfig()],
+  extends: [astroConfig()],
   overrides: [
-    // Astro frontmatter and embedded scripts have different module semantics.
-    {
-      files: ['**/*.astro'],
-      rules: {
-        'eslint/no-implicit-globals': 'off',
-        'import/unambiguous': 'off',
-      },
-    },
-    {
-      files: ['src/env.d.ts'],
-      rules: {
-        'import/unambiguous': 'off',
-        'typescript/triple-slash-reference': 'off',
-      },
-    },
     {
       files: ['src/components/auto-open-dialog.astro'],
       rules: {
