@@ -24,6 +24,7 @@
   function setCookie(name, value, days) {
     const date = new Date();
     date.setTime(date.getTime() + days * 24 * 60 * 60 * 1000);
+    // oxlint-disable-next-line unicorn/no-document-cookie -- persist permission synchronously before closing the tab
     document.cookie = `${name}=${value}; expires=${date.toUTCString()}`;
   }
 
@@ -34,7 +35,9 @@
       return;
     }
 
-    const hasPermission = document.cookie.includes('auto-open-permission=true');
+    const hasPermission = document.cookie
+      .split(';')
+      .some((cookie) => cookie.trim() === 'auto-open-permission=true');
     if (hasPermission) {
       setCookie('auto-open-permission', 'true', 365);
       openLinks();
