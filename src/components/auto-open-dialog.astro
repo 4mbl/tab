@@ -11,14 +11,14 @@
 
 <script define:vars={{}} is:inline>
   function openLinks() {
-    const url = new URL(window.location.href);
+    const url = new URL(globalThis.location.href);
     for (const link of document.querySelectorAll('.link-button')) {
       const linkUrl = new URL(link.href);
       if (linkUrl.origin !== url.origin) {
-        window.open(link.href, '_blank');
+        globalThis.open(link.href, '_blank');
       }
     }
-    window.close();
+    globalThis.close();
   }
 
   function setCookie(name, value, days) {
@@ -28,7 +28,7 @@
   }
 
   function initializeAutoOpen() {
-    const url = new URL(window.location.href);
+    const url = new URL(globalThis.location.href);
     const autoOpenLinks = url.searchParams.get('auto') === 'true';
     if (!autoOpenLinks) {
       return;
@@ -48,12 +48,12 @@
       document.addEventListener('keydown', (e) => {
         if (e.key === 'z' && e.ctrlKey) {
           e.preventDefault();
-          const params = new URLSearchParams(window.location.search);
+          const params = new URLSearchParams(globalThis.location.search);
           params.delete('auto');
           if (params.toString()) {
-            window.location.search = params.toString();
+            globalThis.location.search = params.toString();
           } else {
-            window.location.href = url.origin;
+            globalThis.location.href = url.origin;
           }
         }
       });

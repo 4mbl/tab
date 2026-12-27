@@ -5,18 +5,11 @@ export default defineConfig({
   overrides: [
     {
       files: ['src/components/auto-open-dialog.astro'],
-      rules: {
-        'unicorn/no-document-cookie': 'off',
-        'unicorn/prefer-global-this': 'off',
-      },
+      rules: { 'unicorn/no-document-cookie': 'off' },
     },
     {
       files: ['src/components/text-editor.astro'],
       rules: { 'unicorn/prefer-dom-node-text-content': 'off' },
-    },
-    {
-      files: ['src/pages/index.astro'],
-      rules: { 'unicorn/prefer-global-this': 'off' },
     },
     {
       files: ['src/scripts/get-data.ts'],
