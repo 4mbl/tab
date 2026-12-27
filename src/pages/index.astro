@@ -1,12 +1,12 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import LinkCard from '../components/LinkCard.astro';
-import GroupCard from '../components/GroupCard.astro';
-import type { Link } from '../types/Link';
-import type { Group } from '../types/Group';
-import TextEditor from '../components/TextEditor.astro';
-import { getData } from '../scripts/getData';
-import AutoOpenDialog from '../components/AutoOpenDialog.astro';
+import Layout from '../layouts/layout.astro';
+import LinkCard from '../components/link-card.astro';
+import GroupCard from '../components/group-card.astro';
+import type { Link } from '../types/link';
+import type { Group } from '../types/group';
+import TextEditor from '../components/text-editor.astro';
+import { getData } from '../scripts/get-data';
+import AutoOpenDialog from '../components/auto-open-dialog.astro';
 export const prerender = false;
 
 const DEFAULT_METADATA = {

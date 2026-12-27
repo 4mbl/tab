@@ -1,4 +1,4 @@
-import type { Link } from './Link';
+import type { Link } from './link';
 
 export type Group = {
   type: 'group';
