@@ -1,11 +1,3 @@
-import { astroConfig, defineConfig } from '@4mbl/lint/astro';
+import { astroConfig } from '@4mbl/lint/astro';
 
-export default defineConfig({
-  extends: [astroConfig()],
-  overrides: [
-    {
-      files: ['src/components/text-editor.astro'],
-      rules: { 'unicorn/prefer-dom-node-text-content': 'off' },
-    },
-  ],
-});
+export default astroConfig();
