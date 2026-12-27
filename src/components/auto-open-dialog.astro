@@ -10,7 +10,7 @@
 </div>
 
 <script define:vars={{}} is:inline>
-  function openLinks() {
+  async function openLinks(rememberPermission) {
     const url = new URL(globalThis.location.href);
     for (const link of document.querySelectorAll('.link-button')) {
       const linkUrl = new URL(link.href);
@@ -18,17 +18,22 @@
         globalThis.open(link.href, '_blank');
       }
     }
+    if (rememberPermission) {
+      try {
+        await globalThis.cookieStore.set({
+          name: 'auto-open-permission',
+          value: 'true',
+          expires: Date.now() + 365 * 24 * 60 * 60 * 1000,
+        });
+      } catch {
+        // Links still open if the browser blocks cookie storage.
+      }
+    }
+
     globalThis.close();
   }
 
-  function setCookie(name, value, days) {
-    const date = new Date();
-    date.setTime(date.getTime() + days * 24 * 60 * 60 * 1000);
-    // oxlint-disable-next-line unicorn/no-document-cookie -- persist permission synchronously before closing the tab
-    document.cookie = `${name}=${value}; expires=${date.toUTCString()}`;
-  }
-
-  function initializeAutoOpen() {
+  async function initializeAutoOpen() {
     const url = new URL(globalThis.location.href);
     const autoOpenLinks = url.searchParams.get('auto') === 'true';
     if (!autoOpenLinks) {
@@ -39,8 +44,7 @@
       .split(';')
       .some((cookie) => cookie.trim() === 'auto-open-permission=true');
     if (hasPermission) {
-      setCookie('auto-open-permission', 'true', 365);
-      openLinks();
+      await openLinks(true);
       return;
     }
 
@@ -85,16 +89,12 @@
           return;
         }
 
-        if (result === 'always') {
-          setCookie('auto-open-permission', 'true', 365);
-        }
-
-        openLinks();
+        void openLinks(result === 'always');
       });
     });
   }
 
-  initializeAutoOpen();
+  void initializeAutoOpen();
 </script>
 
 <style>
