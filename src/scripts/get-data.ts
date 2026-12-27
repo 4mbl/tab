@@ -1,6 +1,6 @@
-import type { Group } from '../types/Group';
-import type { Link } from '../types/Link';
-import type { Metadata } from '../types/Metadata';
+import type { Group } from '../types/group';
+import type { Link } from '../types/link';
+import type { Metadata } from '../types/metadata';
 import defaultLinks from '../../public/default-links.json';
 
 type Item = Link | Group | Metadata;
