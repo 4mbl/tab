@@ -6,14 +6,9 @@ export default defineConfig({
     {
       files: ['src/components/auto-open-dialog.astro'],
       rules: {
-        'unicorn/no-array-for-each': 'off',
         'unicorn/no-document-cookie': 'off',
         'unicorn/prefer-global-this': 'off',
       },
-    },
-    {
-      files: ['src/components/group-card.astro'],
-      rules: { 'unicorn/no-array-for-each': 'off' },
     },
     {
       files: ['src/components/text-editor.astro'],

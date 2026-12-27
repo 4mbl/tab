@@ -125,23 +125,23 @@ const { title, links } = Astro.props;
 <script>
   const groupCards = document.querySelectorAll('.group-card');
 
-  groupCards.forEach((card) => {
+  for (const card of groupCards) {
     const button = card.querySelector('.btn-open-all');
     if (button) {
       button.addEventListener('click', () => {
         let firstUrl = '';
         const links = card.querySelectorAll('a');
-        links.forEach((link) => {
+        for (const link of links) {
           const url = link.getAttribute('href');
           if (!url) {
-            return;
+            continue;
           }
           if (!firstUrl) {
             firstUrl = url;
           } else {
             window.open(url, '_blank');
           }
-        });
+        }
         window.open(firstUrl, '_self');
       });
     }
@@ -149,7 +149,7 @@ const { title, links } = Astro.props;
     const heading = card.querySelector('h2');
     const linkList = card.querySelector('.link-list');
     if (!heading || !linkList) {
-      return;
+      continue;
     }
 
     const toggleLinkList = () => {
@@ -165,5 +165,5 @@ const { title, links } = Astro.props;
         toggleLinkList();
       }
     });
-  });
+  }
 </script>
