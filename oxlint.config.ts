@@ -7,9 +7,5 @@ export default defineConfig({
       files: ['src/components/text-editor.astro'],
       rules: { 'unicorn/prefer-dom-node-text-content': 'off' },
     },
-    {
-      files: ['src/scripts/get-data.ts'],
-      rules: { 'typescript/no-unsafe-type-assertion': 'off' },
-    },
   ],
 });
