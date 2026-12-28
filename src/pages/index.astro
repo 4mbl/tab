@@ -7,6 +7,7 @@ import type { Group } from '../types/group';
 import TextEditor from '../components/text-editor.astro';
 import { getData } from '../scripts/get-data';
 import AutoOpenDialog from '../components/auto-open-dialog.astro';
+
 export const prerender = false;
 
 const DEFAULT_METADATA = {
@@ -37,7 +38,7 @@ const onlyGroups = data.filter((item): item is Group => item.type === 'group');
 
 const CHAR_CUTOFF = 10 as const;
 const truncate = (text: string) =>
-  text.length > CHAR_CUTOFF ? text.slice(0, CHAR_CUTOFF) + '…' : text;
+  text.length > CHAR_CUTOFF ? `${text.slice(0, CHAR_CUTOFF)}…` : text;
 
 const linksAndGroups = [
   ...onlyLinks,
@@ -159,9 +160,9 @@ const autoOpenEnabled = Astro.url.searchParams.get('auto') === 'true';
         !(document.activeElement?.tagName.toLowerCase() === 'textarea')
       ) {
         e.preventDefault();
-        const params = new URLSearchParams(window.location.search);
+        const params = new URLSearchParams(globalThis.location.search);
         params.set('auto', 'true');
-        window.location.search = params.toString();
+        globalThis.location.search = params.toString();
       }
     });
   });

@@ -1,6 +1,7 @@
 ---
 import '../reset.css';
-export interface Props {
+
+export type Props = {
   title: string;
   description?: string;
   icon?: string;
@@ -12,7 +13,7 @@ type OpenGraph = {
   description?: string;
   image?: string;
   url?: string;
-}
+};
 
 const { title, description, icon, og } = Astro.props;
 const requestedTheme = Astro.url.searchParams.get('theme');
