@@ -12,8 +12,8 @@
     "lint": "lint -- src astro.config.mjs"
   },
   "dependencies": {
-    "@astrojs/vercel": "12.0.1",
-    "astro": "7.5.1"
+    "@astrojs/vercel": "12.0.3",
+    "astro": "7.5.3"
   },
   "devDependencies": {
     "@4mbl/lint": "1.0.0-beta.43",
