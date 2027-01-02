@@ -176,6 +176,12 @@ importers:
       '@4mbl/lint':
         specifier: 1.0.0-beta.43
         version: 1.0.0-beta.43(typescript@7.1.2)
+      '@4mbl/tsconfig':
+        specifier: 5.0.0-beta.4
+        version: 5.0.0-beta.4(@astrojs/ts-content-mapper@0.2.1)(typescript@7.1.2)
+      '@astrojs/ts-content-mapper':
+        specifier: 0.2.1
+        version: 0.2.1
       node:
         specifier: runtime:24.x
         version: runtime:24.24.0
@@ -193,6 +199,21 @@ packages:
     peerDependenciesMeta:
       typescript:
         optional: true
+
+  '@4mbl/tsconfig@5.0.0-beta.4':
+    resolution: {integrity: sha512-svkQ3BQDfFm0JdSReh7wt3rGSXdI76jZhsnkrZFIWBn1up+2fEcE40QJgM1QAOxEolZlcQXO1aVhq+ljKkoKrQ==}
+    peerDependencies:
+      '@astrojs/ts-content-mapper': ^0.2.1
+      typescript: '>=6.0.0'
+    peerDependenciesMeta:
+      '@astrojs/ts-content-mapper':
+        optional: true
+      typescript:
+        optional: true
+
+  '@astrojs/astro2tsx@0.1.6':
+    resolution: {integrity: sha512-dbGUIf6YyX7Rba7pdspLMfixXGz0+0jlcs490FJjeupJHKjACC4kFBpPPSBAUbpCNVuZomr9u1/4F0vNCrHmZQ==}
+    engines: {node: ^20.19.0 || >=22.12.0}
 
   '@astrojs/compiler-binding-android-arm64@0.6.0':
     resolution: {integrity: sha512-XfQpz6vYNVytUXYpb5J+dTl466cG5B6I7azuifccZT41DQwkDBoYgZW5Z1J2qmmYsU8FZR1d7RT6EGJV+5YM8w==}
@@ -281,6 +302,9 @@ packages:
   '@astrojs/telemetry@3.4.2':
     resolution: {integrity: sha512-2JOMRUxJrBSfiVDfeKLv1wBmvSIx1Y6u2YEO8awZ9qSq3u/rNAiUyFdOYi8dHv91kHrmYEQX7pRDw0J4xyj3UA==}
     engines: {node: '>=22.23.4'}
+
+  '@astrojs/ts-content-mapper@0.2.1':
+    resolution: {integrity: sha512-RivmaL3S0R1I39rmCOiFJW/K511XXlDJMXyOrMeL/DPJpictXsT+F7qmRqSCYPghAj5sel65uqqR2vmmrkGrzQ==}
 
   '@astrojs/vercel@12.0.3':
     resolution: {integrity: sha512-qCKIJWI/HuRJM9zfekbndhauZSrltiV7tM1KrddG1zh/hXo/MtwgrFMd+i3cP9rXnCu7D/7sw0VhPSO3GM4GxA==}
@@ -733,6 +757,13 @@ packages:
     resolution: {integrity: sha512-uwPAhccfFJlsfCxMYTwOdVfOz3xqyj8xYL3zJj8f0pb30tLohnnFPhLuqp4/qoEz8sNxe4SESZedcBojRefIzg==}
     engines: {node: '>=18'}
     hasBin: true
+
+  '@napi-rs/wasm-runtime@1.2.7':
+    resolution: {integrity: sha512-zJccwplOAbgfZju95IUHazLnx9RAPtPN2YGJXI6UbrgeaR9QfPjGrQL6ERkSAtnVCA4Q+83ApGyaX5zdpCaKkQ==}
+    engines: {node: ^20.19.0 || ^22.13.0 || >=23.5.0}
+    peerDependencies:
+      '@emnapi/core': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3
+      '@emnapi/runtime': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3
 
   '@napi-rs/wasm-runtime@1.3.0':
     resolution: {integrity: sha512-S3gO1nTb64lybyfaHQ4MCRqCvNK34ikSCjkd56vZfSYbOpAHJ+C8Word1j98tZ2J0U8Ao8tG/d4uhSusnNbjNA==}
@@ -2445,6 +2476,10 @@ packages:
       vite:
         optional: true
 
+  vscode-jsonrpc@10.0.2:
+    resolution: {integrity: sha512-U6K7wa1t8jTZf7eoHJLKSNdHE0oi9r/+/4TSXWPSLQ2FSQVMYLR5TvzQHrYjwW/lLjq0eTm+pi8vWz4jSV7o4w==}
+    engines: {node: '>=14.17.0'}
+
   webidl-conversions@3.0.1:
     resolution: {integrity: sha512-2JAn3z8AR6rjK8Sm8orRC0h/bcl/DqL7tRPdGZ4I1CjdF+EaMLmYxBHyXuKL849eucPFhvBoxMsflfOb8kxaeQ==}
 
@@ -2504,6 +2539,17 @@ snapshots:
       typescript: 7.1.2
     transitivePeerDependencies:
       - vite-plus
+
+  '@4mbl/tsconfig@5.0.0-beta.4(@astrojs/ts-content-mapper@0.2.1)(typescript@7.1.2)':
+    optionalDependencies:
+      '@astrojs/ts-content-mapper': 0.2.1
+      typescript: 7.1.2
+
+  '@astrojs/astro2tsx@0.1.6':
+    dependencies:
+      '@emnapi/core': 2.0.0-beta.3
+      '@emnapi/runtime': 2.0.0-beta.3
+      '@napi-rs/wasm-runtime': 1.2.7(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)
 
   '@astrojs/compiler-binding-android-arm64@0.6.0':
     optional: true
@@ -2592,6 +2638,11 @@ snapshots:
       dset: 3.1.4
       is-docker: 4.0.0
       package-manager-detector: 1.10.0
+
+  '@astrojs/ts-content-mapper@0.2.1':
+    dependencies:
+      '@astrojs/astro2tsx': 0.1.6
+      vscode-jsonrpc: 10.0.2
 
   '@astrojs/vercel@12.0.3(astro@7.5.3(@vercel/functions@3.9.5)(esbuild@0.28.2)(yaml@2.9.1))':
     dependencies:
@@ -2710,7 +2761,6 @@ snapshots:
     dependencies:
       '@emnapi/wasi-threads': 2.2.0
       tslib: 2.8.1
-    optional: true
 
   '@emnapi/runtime@1.11.1':
     dependencies:
@@ -2725,7 +2775,6 @@ snapshots:
   '@emnapi/runtime@2.0.0-beta.3':
     dependencies:
       tslib: 2.8.1
-    optional: true
 
   '@emnapi/wasi-threads@1.2.2':
     dependencies:
@@ -2735,7 +2784,6 @@ snapshots:
   '@emnapi/wasi-threads@2.2.0':
     dependencies:
       tslib: 2.8.1
-    optional: true
 
   '@esbuild/aix-ppc64@0.28.2':
     optional: true
@@ -2942,6 +2990,12 @@ snapshots:
     transitivePeerDependencies:
       - encoding
       - supports-color
+
+  '@napi-rs/wasm-runtime@1.2.7(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)':
+    dependencies:
+      '@emnapi/core': 2.0.0-beta.3
+      '@emnapi/runtime': 2.0.0-beta.3
+      '@tybys/wasm-util': 0.10.3
 
   '@napi-rs/wasm-runtime@1.3.0(@emnapi/core@1.11.1)(@emnapi/runtime@1.11.1)':
     dependencies:
@@ -3189,7 +3243,6 @@ snapshots:
   '@tybys/wasm-util@0.10.3':
     dependencies:
       tslib: 2.8.1
-    optional: true
 
   '@types/estree-jsx@1.0.5':
     dependencies:
@@ -4201,8 +4254,7 @@ snapshots:
 
   trough@2.2.0: {}
 
-  tslib@2.8.1:
-    optional: true
+  tslib@2.8.1: {}
 
   typescript@6.0.3: {}
 
@@ -4323,6 +4375,8 @@ snapshots:
   vitefu@1.1.4(vite@8.4.2(esbuild@0.28.2)(yaml@2.9.1)):
     optionalDependencies:
       vite: 8.4.2(esbuild@0.28.2)(yaml@2.9.1)
+
+  vscode-jsonrpc@10.0.2: {}
 
   webidl-conversions@3.0.1: {}
 

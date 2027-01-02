@@ -67,19 +67,19 @@ function isItem(value: unknown): value is Item {
     return false;
   }
 
-  if (value.type === 'group') {
+  if (value['type'] === 'group') {
     return (
-      typeof value.title === 'string' &&
-      Array.isArray(value.links) &&
-      value.links.every(isLink)
+      typeof value['title'] === 'string' &&
+      Array.isArray(value['links']) &&
+      value['links'].every(isLink)
     );
   }
 
-  if (value.type === 'metadata') {
+  if (value['type'] === 'metadata') {
     return (
-      typeof value.title === 'string' &&
-      typeof value.description === 'string' &&
-      typeof value.icon === 'string'
+      typeof value['title'] === 'string' &&
+      typeof value['description'] === 'string' &&
+      typeof value['icon'] === 'string'
     );
   }
 
@@ -89,11 +89,11 @@ function isItem(value: unknown): value is Item {
 function isLink(value: unknown): value is Link {
   return (
     isRecord(value) &&
-    (value.type === undefined || value.type === 'link') &&
-    typeof value.url === 'string' &&
-    (value.title === undefined || typeof value.title === 'string') &&
-    (value.body === undefined || typeof value.body === 'string') &&
-    (value.icon === undefined || typeof value.icon === 'string')
+    (value['type'] === undefined || value['type'] === 'link') &&
+    typeof value['url'] === 'string' &&
+    (value['title'] === undefined || typeof value['title'] === 'string') &&
+    (value['body'] === undefined || typeof value['body'] === 'string') &&
+    (value['icon'] === undefined || typeof value['icon'] === 'string')
   );
 }
 

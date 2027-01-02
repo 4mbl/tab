@@ -10,9 +10,12 @@
 </div>
 
 <script define:vars={{}} is:inline>
-  async function openLinks(rememberPermission) {
+  async function openLinks(rememberPermission = false) {
     const url = new URL(globalThis.location.href);
-    for (const link of document.querySelectorAll('.link-button')) {
+    for (const link of document.querySelectorAll('a.link-button')) {
+      if (!(link instanceof HTMLAnchorElement)) {
+        continue;
+      }
       const linkUrl = new URL(link.href);
       if (linkUrl.origin !== url.origin) {
         globalThis.open(link.href, '_blank');
@@ -49,6 +52,9 @@
     }
 
     const dialog = document.querySelector('.auto-open-dialog dialog');
+    if (!(dialog instanceof HTMLDialogElement)) {
+      return;
+    }
     dialog.showModal();
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -67,19 +73,19 @@
 
       document
         .querySelector('.auto-open-dialog #confirm')
-        .addEventListener('click', () => {
+        ?.addEventListener('click', () => {
           dialog.close('confirm');
         });
 
       document
         .querySelector('.auto-open-dialog #cancel')
-        .addEventListener('click', () => {
+        ?.addEventListener('click', () => {
           dialog.close('cancel');
         });
 
       document
         .querySelector('.auto-open-dialog #always')
-        .addEventListener('click', () => {
+        ?.addEventListener('click', () => {
           dialog.close('always');
         });
 
