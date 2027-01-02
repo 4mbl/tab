@@ -6,7 +6,7 @@
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "astro sync && tsc --noEmit --runExternalCode",
     "preview": "astro preview",
     "astro": "astro",
     "lint": "lint -- src astro.config.mjs"
@@ -17,6 +17,8 @@
   },
   "devDependencies": {
     "@4mbl/lint": "1.0.0-beta.43",
+    "@4mbl/tsconfig": "5.0.0-beta.4",
+    "@astrojs/ts-content-mapper": "0.2.1",
     "typescript": "^7.1.2"
   },
   "devEngines": {
